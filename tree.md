@@ -37,7 +37,7 @@ assist_timers/
         |-- weather_tools.py        # Selected weather entity conditions and daily forecast provider
         |-- device_control.py       # Assist exposure, permissions, power capabilities
         |-- emergency_tools.py     # Emergency request guidance and Companion App notification
-        |-- manifest.json           # HA metadata, config flow, version 0.3.4
+        |-- manifest.json           # HA metadata, config flow, version 0.3.5
         |-- runtime.py              # Device routing, deduplication, confirmations
         |-- satellite.py            # Announce speech and normal-media play/stop
         |-- scheduled_actions.py    # Durable delayed device on/off jobs
@@ -53,7 +53,7 @@ assist_timers/
 ```
 
 Only one integration is included in custom_components. No separate conversation
-agent is installed; the existing LLM agent independently selects the Assist Timer
+agent is installed; the existing LLM agent independently selects the Assist Timer & Alarm
 and Assist Scheduled Control, Assist Climate, Assist Fan, Assist History, Assist Weather,
 and Assist Emergency Contact APIs.
 The project display name is Assist Tools. The integration directory and domain

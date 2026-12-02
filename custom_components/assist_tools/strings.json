@@ -4,7 +4,7 @@
     "step": {
       "google_speaker": {
         "title": "Assist + Google Speaker",
-        "description": "Choose the microphone-only Assist satellite and the Google Cast speaker that will play timer alarms. Enable Assist Timer and Assist Scheduled Control in your conversation agent.",
+        "description": "Choose the microphone-only Assist satellite and the Google Cast speaker that will play timer alarms. Enable Assist Timer & Alarm and Assist Scheduled Control in your conversation agent.",
         "data": {
           "satellite": "Assist satellite",
           "media_player": "Google Cast speaker"
@@ -49,7 +49,7 @@
       },
       "satellite": {
         "title": "Connect an Assist satellite",
-        "description": "Choose the originating satellite. A unique available media player with the same display name is selected automatically. Otherwise you can select a player in the next step. Enable Assist Timer in your existing LLM conversation agent.",
+        "description": "Choose the originating satellite. A unique available media player with the same display name is selected automatically. Otherwise you can select a player in the next step. Enable Assist Timer & Alarm in your existing LLM conversation agent.",
         "data": {
           "satellite": "Assist satellite"
         }
@@ -107,6 +107,8 @@
       "invalid_alarm_sound": "Select a playable audio file from My media."
     },
     "abort": {
+      "weather_settings": "Weather entity: {entity_id}. Use Reconfigure to change the announcement language.",
+      "emergency_settings": "Emergency notification recipient: {notify_action}. Use Reconfigure to change the recipient.",
       "unsupported_entry": "Sound options are available for entries with a configured satellite and speaker."
     }
   }
