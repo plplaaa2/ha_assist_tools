@@ -53,7 +53,7 @@ assist_timers/
 ```
 
 Only one integration is included in custom_components. No separate conversation
-agent is installed; the existing LLM agent independently selects the Assist Timer
+agent is installed; the existing LLM agent independently selects the Assist Timer & Alarm
 and Assist Scheduled Control, Assist Climate, Assist Fan, Assist History, Assist Weather,
 and Assist Emergency Contact APIs.
 The project display name is Assist Tools. The integration directory and domain

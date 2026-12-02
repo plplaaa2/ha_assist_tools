@@ -25,7 +25,7 @@ Korean, including duration on creation. Skip confirmation for response_mode=anno
 Creation has no announcement. Report errors without retrying or claiming success.
 """
 
-# Handle clock alarms within the existing Assist Timer provider; related: runtime.py, action_tools.py.
+# Handle clock alarms within the existing Assist Timer & Alarm provider; related: runtime.py, action_tools.py.
 ALARM_PROMPT = """Use Create for one-time alarms and CreateWeekly for weekly alarms. Use List's HA
 local time and zone to resolve dates. Voice uses the origin satellite's speaker.
 For text, ask which speaker if ambiguous and pass its satellite ID. List before
@@ -302,7 +302,7 @@ def async_get_tools(hass: HomeAssistant, llm_context: llm.LLMContext, api_id: st
 def register_api(hass: HomeAssistant):
     """Register separate providers; related files: setup and runtime cleanup."""
     unregister_timer = llm.async_register_api(
-        hass, AssistTimersAPI(hass=hass, id=API_ID, name="Assist Timer")
+        hass, AssistTimersAPI(hass=hass, id=API_ID, name="Assist Timer & Alarm")
     )
     try:
         unregister_devices = llm.async_register_api(

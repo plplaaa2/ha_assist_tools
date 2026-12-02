@@ -635,7 +635,7 @@ async def test_setup_unload_and_storage_lifecycle(load_module, hass, ha_contract
         hass.state_values["assist_satellite.kitchen"].attributes["supported_features"] = 0
     assert await setup.async_setup(hass, {})
     assert "assist_timers" in ha_contract.apis
-    assert ha_contract.apis["assist_timers"].name == "Assist Timer"
+    assert ha_contract.apis["assist_timers"].name == "Assist Timer & Alarm"
     assert ha_contract.apis["assist_devices"].name == "Assist Scheduled Control"
     assert ha_contract.apis["assist_climate"].name == "Assist Climate"
     assert ha_contract.apis["assist_fan"].name == "Assist Fan"
