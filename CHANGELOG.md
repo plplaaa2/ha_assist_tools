@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.5] - 2026-11-25
+
+### Voice Tool Providers
+
+- Select **Assist Timer** for countdowns and **Assist Alarm** for one-time or weekly clock alarms independently in your conversation agent. If you use Home Assistant's built-in timer, leave **Assist Timer** disabled.
+- If you previously used **Assist Timer & Alarm**, enable **Assist Alarm** after updating to continue managing clock alarms by voice. Existing alarms and speaker assignments carry over.
+
+### Bug Fixes
+
+- Show the configured weather entity and emergency notification recipient in their respective settings dialogs.
+- Allow the conversation agent to recognize direct emergency requests across languages and phrasings.
+
+### Performance
+
+- Reduce LLM prompt size across Assist tool providers by shortening instructions and removing repeated tool and parameter descriptions.
+- Compact the Assist History device list while retaining each entity ID and display name.
+- List scheduled devices and timer/alarm satellites once in their provider prompts. Validate selected targets when tools are called, including device exposure, control permissions, and voice satellite routing.
+
 ## [0.3.4] - 2026-11-24
 
 - Add Assist Emergency Contact. Select a registered Home Assistant Companion App notification action when setting up the integration and enable the provider in your LLM conversation agent.

@@ -34,9 +34,21 @@ async def test_clock_alarm_is_saved_for_the_requesting_speaker(load_module, hass
     for entry in entries:
         await setup.async_setup_entry(hass, entry)
     try:
-        api = load_module("llm").AssistTimersAPI(hass=hass, id="assist_timers", name="Assist Timer")
+        api = ha_contract.apis["assist_alarms"]
         context = ha_contract.LLMContext("bedroom")
         instance = await api.async_get_api_instance(context)
+        assert {tool.name for tool in instance.tools} == {
+            "AssistAlarmsCreate",
+            "AssistAlarmsCreateWeekly",
+            "AssistAlarmsList",
+            "AssistAlarmsReschedule",
+            "AssistAlarmsCancel",
+            "AssistAlarmsStop",
+        }
+        timer = await ha_contract.apis["assist_timers"].async_get_api_instance(context)
+        assert len(timer.tools) == 5
+        assert all(tool.name.startswith("AssistTimers") for tool in timer.tools)
+        assert "AssistAlarms" not in timer.api_prompt
         create = next(tool for tool in instance.tools if tool.name == "AssistAlarmsCreate")
         args = {"execute_at": (datetime.now(UTC) + timedelta(hours=1)).isoformat()}
         redirect = await create.async_call(
@@ -53,6 +65,24 @@ async def test_clock_alarm_is_saved_for_the_requesting_speaker(load_module, hass
             hass, ha_contract.ToolInput(create.name, args), ha_contract.LLMContext(None)
         )
         assert text.data["error"] == "target_satellite_required"
+        text_context = ha_contract.LLMContext(None)
+        text_instance = await api.async_get_api_instance(text_context)
+        text_timer = await ha_contract.apis["assist_timers"].async_get_api_instance(text_context)
+        for provider, tool_name, tool_args in (
+            (text_instance, "AssistAlarmsCreate", args),
+            (text_timer, "AssistTimersCreate", {"duration_seconds": 30}),
+        ):
+            tool = next(tool for tool in provider.tools if tool.name == tool_name)
+            bad_args = tool.parameters({**tool_args, "satellite": "assist_satellite.missing"})
+            rejected = await tool.async_call(
+                hass, ha_contract.ToolInput(tool.name, bad_args), text_context
+            )
+            assert rejected.error and rejected.data["error"] == "target_satellite_not_configured"
+        status = next(tool for tool in text_instance.tools if tool.name == "AssistAlarmsList")
+        selected = status.parameters({"satellite": "assist_satellite.bedroom"})
+        assert not (
+            await status.async_call(hass, ha_contract.ToolInput(status.name, selected), text_context)
+        ).error
         result = await create.async_call(
             hass, ha_contract.ToolInput(create.name, create.parameters(args)), context
         )
@@ -183,6 +213,32 @@ async def test_sound_options_save_independent_local_audio(load_module, hass):
         {"timer_sound": {"media_content_id": "https://example.com/a.mp3"}}
     )
     assert rejected["errors"] == {"timer_sound": "invalid_alarm_sound"}
+
+
+@pytest.mark.parametrize(
+    ("data", "reason", "placeholders"),
+    [
+        ({"weather_entity": "weather.home"}, "weather_settings", {"entity_id": "weather.home"}),
+        (
+            {"emergency_notify_action": "notify.mobile_app_phone"},
+            "emergency_settings",
+            {"notify_action": "notify.mobile_app_phone"},
+        ),
+    ],
+)
+async def test_non_satellite_options_show_configured_destination(
+    load_module, data, reason, placeholders
+):
+    config = load_module("config_flow")
+    entry = SimpleNamespace(data=data)
+    flow = config.AssistTimersConfigFlow.async_get_options_flow(entry)
+    flow.config_entry = entry
+    flow.async_abort = lambda **kwargs: kwargs
+
+    assert await flow.async_step_init() == {
+        "reason": reason,
+        "description_placeholders": placeholders,
+    }
 
 
 @pytest.fixture
@@ -570,7 +626,7 @@ def test_metadata_and_translations_match():
     base = ROOT / "custom_components/assist_tools"
     manifest = json.loads((base / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["domain"] == base.name == "assist_tools"
-    assert manifest["version"] == "0.3.4" and manifest["config_flow"] is True
+    assert manifest["version"] == "0.3.5" and manifest["config_flow"] is True
     english = json.loads((base / "strings.json").read_text(encoding="utf-8"))
     korean = json.loads((base / "translations/ko.json").read_text(encoding="utf-8"))
     assert english["config"]["error"].keys() == korean["config"]["error"].keys()
@@ -593,6 +649,7 @@ async def test_setup_unload_and_storage_lifecycle(load_module, hass, ha_contract
     assert await setup.async_setup(hass, {})
     assert "assist_timers" in ha_contract.apis
     assert ha_contract.apis["assist_timers"].name == "Assist Timer"
+    assert ha_contract.apis["assist_alarms"].name == "Assist Alarm"
     assert ha_contract.apis["assist_devices"].name == "Assist Scheduled Control"
     assert ha_contract.apis["assist_climate"].name == "Assist Climate"
     assert ha_contract.apis["assist_fan"].name == "Assist Fan"
