@@ -2,6 +2,11 @@
 
 ## [0.3.5] - 2026-11-25
 
+### Voice Tool Providers
+
+- Select **Assist Timer** for countdowns and **Assist Alarm** for one-time or weekly clock alarms independently in your conversation agent. If you use Home Assistant's built-in timer, leave **Assist Timer** disabled.
+- If you previously used **Assist Timer & Alarm**, enable **Assist Alarm** after updating to continue managing clock alarms by voice. Existing alarms and speaker assignments carry over.
+
 ### Bug Fixes
 
 - Show the configured weather entity and emergency notification recipient in their respective settings dialogs.
