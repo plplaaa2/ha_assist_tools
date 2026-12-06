@@ -34,9 +34,21 @@ async def test_clock_alarm_is_saved_for_the_requesting_speaker(load_module, hass
     for entry in entries:
         await setup.async_setup_entry(hass, entry)
     try:
-        api = load_module("llm").AssistTimersAPI(hass=hass, id="assist_timers", name="Assist Timer")
+        api = ha_contract.apis["assist_alarms"]
         context = ha_contract.LLMContext("bedroom")
         instance = await api.async_get_api_instance(context)
+        assert {tool.name for tool in instance.tools} == {
+            "AssistAlarmsCreate",
+            "AssistAlarmsCreateWeekly",
+            "AssistAlarmsList",
+            "AssistAlarmsReschedule",
+            "AssistAlarmsCancel",
+            "AssistAlarmsStop",
+        }
+        timer = await ha_contract.apis["assist_timers"].async_get_api_instance(context)
+        assert len(timer.tools) == 5
+        assert all(tool.name.startswith("AssistTimers") for tool in timer.tools)
+        assert "AssistAlarms" not in timer.api_prompt
         create = next(tool for tool in instance.tools if tool.name == "AssistAlarmsCreate")
         args = {"execute_at": (datetime.now(UTC) + timedelta(hours=1)).isoformat()}
         redirect = await create.async_call(
@@ -55,11 +67,12 @@ async def test_clock_alarm_is_saved_for_the_requesting_speaker(load_module, hass
         assert text.data["error"] == "target_satellite_required"
         text_context = ha_contract.LLMContext(None)
         text_instance = await api.async_get_api_instance(text_context)
-        for tool_name, tool_args in (
-            ("AssistAlarmsCreate", args),
-            ("AssistTimersCreate", {"duration_seconds": 30}),
+        text_timer = await ha_contract.apis["assist_timers"].async_get_api_instance(text_context)
+        for provider, tool_name, tool_args in (
+            (text_instance, "AssistAlarmsCreate", args),
+            (text_timer, "AssistTimersCreate", {"duration_seconds": 30}),
         ):
-            tool = next(tool for tool in text_instance.tools if tool.name == tool_name)
+            tool = next(tool for tool in provider.tools if tool.name == tool_name)
             bad_args = tool.parameters({**tool_args, "satellite": "assist_satellite.missing"})
             rejected = await tool.async_call(
                 hass, ha_contract.ToolInput(tool.name, bad_args), text_context
@@ -635,7 +648,8 @@ async def test_setup_unload_and_storage_lifecycle(load_module, hass, ha_contract
         hass.state_values["assist_satellite.kitchen"].attributes["supported_features"] = 0
     assert await setup.async_setup(hass, {})
     assert "assist_timers" in ha_contract.apis
-    assert ha_contract.apis["assist_timers"].name == "Assist Timer & Alarm"
+    assert ha_contract.apis["assist_timers"].name == "Assist Timer"
+    assert ha_contract.apis["assist_alarms"].name == "Assist Alarm"
     assert ha_contract.apis["assist_devices"].name == "Assist Scheduled Control"
     assert ha_contract.apis["assist_climate"].name == "Assist Climate"
     assert ha_contract.apis["assist_fan"].name == "Assist Fan"

@@ -36,22 +36,22 @@ When adding Assist Tools, choose the feature to configure, including **Assist Ti
 
 Choose the shared output language on the first setup screen. It applies to timer announcements and emergency notifications across all entries and defaults to Korean. Change it from the reconfigure menu of any existing Assist Tools entry.
 
-### Assist Timer setup
+### Assist Timer and Assist Alarm setup
 
 1. In **Settings → Devices & services → Add integration → Assist Tools**, select a satellite. If exactly one available media player has the same display name, it is connected automatically. If there is no unique match, a player selection screen appears. A player already used by another satellite timer is not selected automatically. You can change the player later through reconfiguration.
 2. The satellite must support `ANNOUNCE`; the media player must support `PLAY_MEDIA` and `STOP`. Configure each satellite once, and do not connect a player to multiple entries.
-3. In your existing LLM conversation agent, enable **Assist Timer & Alarm** under **Tool providers / Home Assistant API selection**. Menu names vary by conversation agent. You do not need to switch to a new conversation agent.
+3. In your existing LLM conversation agent, select **Assist Timer** for countdowns and **Assist Alarm** for clock alarms under **Tool providers / Home Assistant API selection**. Menu names vary by conversation agent. If you previously used **Assist Timer & Alarm**, select **Assist Alarm** to continue managing clock alarms by voice. If you use Home Assistant’s built-in timer, you can leave **Assist Timer** disabled.
 4. In a test voice pipeline, turn off **Prefer handling commands locally**. When enabled, Home Assistant's built-in agent may handle timer requests first, so this provider may not be called.
-5. Selecting the built-in Assist API as well can enable control of other devices, but may also expose a built-in timer tool. Select only Assist Timer & Alarm first to verify that timer tool calls work.
+5. Selecting the built-in Assist API as well can enable control of other devices, but may also expose a built-in timer tool. Select only Assist Timer first to verify that timer tool calls work.
 6. The satellite and media player must be able to reach Home Assistant's internal URL. Check the internal URL in Home Assistant network settings.
 
 Ordinary media playback may replace the media currently playing on the selected player. The source MP3 is preserved, and the integration plays a repeated `alarm_60s.mp3`. Playback is limited to 60 seconds, and an automatic stop is also scheduled. The public static URL `/assist_tools/sounds/alarm_60s.mp3` serves only this alarm file.
 
-With **Assist Timer & Alarm**, ask for a clock alarm tomorrow at 7 AM or on selected weekdays. You can also list, reschedule, cancel, or silence alarms by voice. Clock alarms ring on the individual speaker bound to the requesting satellite. For text requests with multiple configured speakers, specify the speaker. In the Assist Tools integration options, choose separate completion and clock alarm sounds from **My media** or leave either field clear to use the bundled sound.
+With **Assist Alarm**, ask for a clock alarm tomorrow at 7 AM or on selected weekdays. You can also list, reschedule, cancel, or silence alarms by voice. Clock alarms ring on the individual speaker bound to the requesting satellite. For text requests with multiple configured speakers, specify the speaker. In the Assist Tools integration options, choose separate completion and clock alarm sounds from **My media** or leave either field clear to use the bundled sound.
 
 ### Assist + Google Speaker setup
 
-Choose **Assist + Google Speaker** when adding Assist Tools, then select the microphone-only Assist satellite and the Google Cast speaker. Enable **Assist Timer & Alarm** and **Assist Scheduled Control** in the existing LLM conversation agent.
+Choose **Assist + Google Speaker** when adding Assist Tools, then select the microphone-only Assist satellite and the Google Cast speaker. Enable the providers you use: **Assist Timer**, **Assist Alarm**, and **Assist Scheduled Control** in the existing LLM conversation agent.
 
 With **Assist Scheduled Control**, ask Assist to open the living room curtains at 7 AM on Mondays, Wednesdays, and Fridays, list curtain schedules, move the next run to 8 AM, or remove Wednesdays from the recurring schedule. Weekly rules use Home Assistant local time. A next-run override must precede the following regular run. Cancelling a weekly schedule cancels the series.
 

@@ -3,6 +3,7 @@
 DOMAIN = "assist_tools"
 # Preserve the selectable timer provider ID; related files: llm and existing agent settings.
 API_ID = "assist_timers"
+ALARM_API_ID = "assist_alarms"
 CONF_SATELLITE = "satellite"
 CONF_PLAYER = "media_player"
 CONF_GOOGLE_SPEAKER = "google_speaker"

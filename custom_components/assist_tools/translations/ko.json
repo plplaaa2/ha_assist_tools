@@ -4,7 +4,7 @@
     "step": {
       "google_speaker": {
         "title": "Assist + Google Speaker",
-        "description": "마이크 전용 Assist 위성과 타이머 알람을 재생할 Google Cast 스피커를 선택하세요. 기존 대화 에이전트에서 Assist Timer & Alarm와 Assist Scheduled Control을 활성화하세요.",
+        "description": "마이크 전용 Assist 위성과 타이머 종료음과 알람음을 재생할 Google Cast 스피커를 선택하세요. 기존 대화 에이전트에서 필요한 도구 공급자(Assist Timer, Assist Alarm, Assist Scheduled Control)를 활성화하세요.",
         "data": {
           "satellite": "Assist 위성",
           "media_player": "Google Cast 스피커"
@@ -49,7 +49,7 @@
       },
       "satellite": {
         "title": "Assist 위성 연결",
-        "description": "명령을 받을 위성을 선택하세요. 같은 표시 이름의 사용 가능한 미디어 플레이어가 하나이면 자동 연결합니다. 없거나 여러 개이면 다음 화면에서 선택합니다. 기존 LLM 대화 에이전트에서 Assist Timer & Alarm 도구 공급자를 활성화하세요.",
+        "description": "명령을 받을 위성을 선택하세요. 같은 표시 이름의 사용 가능한 미디어 플레이어가 하나이면 자동 연결합니다. 없거나 여러 개이면 다음 화면에서 선택합니다. 기존 LLM 대화 에이전트에서 카운트다운은 Assist Timer, 지정 시각 알람은 Assist Alarm을 선택하세요.",
         "data": {
           "satellite": "Assist 위성"
         }
